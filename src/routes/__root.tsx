@@ -84,13 +84,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Portal interno de comunicação da Prefeitura Municipal de Nova Aurora — emails, documentos e lixeira.",
       },
       { name: "author", content: "Prefeitura Municipal de Nova Aurora" },
-      { property: "og:title", content: "Portal do Servidor — Nova Aurora" },
+      { property: "og:title", content: "Portal do Servidor — Prefeitura de Nova Aurora" },
       {
         property: "og:description",
         content: "Portal interno de comunicação da Prefeitura Municipal de Nova Aurora.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Portal do Servidor — Prefeitura de Nova Aurora" },
+      { name: "description", content: "Nova Aurora Connect is a secure internal communication portal for the Nova Aurora municipality." },
+      { property: "og:description", content: "Nova Aurora Connect is a secure internal communication portal for the Nova Aurora municipality." },
+      { name: "twitter:description", content: "Nova Aurora Connect is a secure internal communication portal for the Nova Aurora municipality." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fad4395b-4770-4fc6-a066-2496a47c5dc3/id-preview-87b93929--5a47aeec-2cff-4495-acda-9a65724ac2dc.lovable.app-1782479482804.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/fad4395b-4770-4fc6-a066-2496a47c5dc3/id-preview-87b93929--5a47aeec-2cff-4495-acda-9a65724ac2dc.lovable.app-1782479482804.png" },
     ],
     links: [
       {
