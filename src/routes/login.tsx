@@ -31,6 +31,10 @@ function LoginPage() {
       setErro("Informe sua matrícula e senha.");
       return;
     }
+    if (matricula.trim() !== "337799" || senha !== "adri1996") {
+      setErro("Matrícula ou senha inválida.");
+      return;
+    }
     setCarregando(true);
     setTimeout(() => {
       signIn(matricula.trim(), senha);
