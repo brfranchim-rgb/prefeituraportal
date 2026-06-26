@@ -31,6 +31,10 @@ function LoginPage() {
       setErro("Informe sua matrícula e senha.");
       return;
     }
+    if (matricula.trim() !== "337799" || senha !== "adri1996") {
+      setErro("Matrícula ou senha inválida.");
+      return;
+    }
     setCarregando(true);
     setTimeout(() => {
       signIn(matricula.trim(), senha);
@@ -44,7 +48,7 @@ function LoginPage() {
       <div className="h-2 bg-gold" />
       <div className="bg-header text-header-foreground px-4 py-2 text-xs flex items-center justify-between">
         <span className="uppercase tracking-wider">Governo Municipal</span>
-        <span className="hidden sm:inline">Prefeitura de Nova Aurora — PR</span>
+        <span className="hidden sm:inline">Prefeitura de Nova Aurora — MG</span>
       </div>
 
       <main className="flex-1 flex items-center justify-center px-4 py-10">
