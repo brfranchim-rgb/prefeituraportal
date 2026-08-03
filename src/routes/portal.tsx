@@ -2,8 +2,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Brasao } from "@/components/Brasao";
 import { getUser, signOut, type AuthUser } from "@/lib/auth";
-import { emails, documentos, lixeira } from "@/lib/mock-data";
-import { Mail, FileText, Trash2, LogOut, Menu, Search } from "lucide-react";
+import { emails, documentos, lixeira, type Email, type Documento } from "@/lib/mock-data";
+import { Mail, FileText, Trash2, LogOut, Menu, Search, ArrowLeft } from "lucide-react";
 
 type Aba = "emails" | "documentos" | "lixeira";
 
