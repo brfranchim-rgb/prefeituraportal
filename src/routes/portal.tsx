@@ -122,7 +122,7 @@ function PortalPage() {
       <nav className="sm:hidden fixed bottom-0 inset-x-0 bg-card border-t border-border shadow-[0_-2px_8px_rgba(0,0,0,0.04)]">
         <div className="grid grid-cols-3">
           <BottomTab aba="emails" current={aba} onClick={setAba} icon={<Mail className="w-5 h-5" />} label="Emails" />
-          <BottomTab aba="documentos" current={aba} onClick={setAba} icon={<FileText className="w-5 h-5" />} label="Documentos" />
+          <BottomTab aba="documentos" current={aba} onClick={setAba} icon={<FileText className="w-5 h-5" />} label="Digitalizados" />
           <BottomTab aba="lixeira" current={aba} onClick={setAba} icon={<Trash2 className="w-5 h-5" />} label="Lixeira" />
         </div>
       </nav>
