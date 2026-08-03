@@ -105,7 +105,7 @@ function PortalPage() {
       <nav className="hidden sm:block bg-card border-b border-border">
         <div className="max-w-6xl mx-auto px-4 flex gap-1">
           <TabButton aba="emails" current={aba} onClick={setAba} icon={<Mail className="w-4 h-4" />} label="Emails" count={emails.filter((e) => !e.lido).length} />
-          <TabButton aba="documentos" current={aba} onClick={setAba} icon={<FileText className="w-4 h-4" />} label="Documentos" count={documentos.length} />
+          <TabButton aba="documentos" current={aba} onClick={setAba} icon={<FileText className="w-4 h-4" />} label="Documentos digitalizados" count={documentos.length} />
           <TabButton aba="lixeira" current={aba} onClick={setAba} icon={<Trash2 className="w-4 h-4" />} label="Lixeira" count={lixeira.length} />
         </div>
       </nav>
