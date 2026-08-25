@@ -132,8 +132,8 @@ export const lixeira: ItemLixeira[] = [
     excluidoEm: "08/04/2025",
     email: {
       id: "lx-e1",
-      remetente: "imob.med@gmail.com",
-      emailRemetente: "imob.med@gmail.com",
+      remetente: "anonimo@gmail.com",
+      emailRemetente: "anonimo@gmail.com",
       setor: "Externo",
       assunto: "Dê um jeito nisso",
       preview: "Ela está me cobrando que isso seja resolvido, faça seu trabalho rápido!",

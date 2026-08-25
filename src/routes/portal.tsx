@@ -447,7 +447,6 @@ function LixeiraView() {
     <section>
       <SectionTitle
         title="Lixeira"
-        subtitle="Itens são removidos automaticamente após 30 dias"
       />
       {lixeira.length === 0 ? (
         <EmptyState label="A lixeira está vazia." />
