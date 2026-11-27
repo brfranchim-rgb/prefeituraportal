@@ -1,8 +1,17 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { Brasao } from "@/components/Brasao";
 import { getUser, signOut, type AuthUser } from "@/lib/auth";
-import { emails, documentos, lixeira, type Email, type Documento } from "@/lib/mock-data";
+import type { Email, Documento } from "@/lib/mock-data";
+import { entrarPortal, type PortalContent } from "@/lib/portal-api";
+
+// Conteúdo do portal, entregue pelo servidor depois do login.
+const PortalContext = createContext<PortalContent | null>(null);
+function usePortal(): PortalContent {
+  const c = useContext(PortalContext);
+  if (!c) throw new Error("usePortal() usado antes do login");
+  return c;
+}
 import { Mail, FileText, Trash2, LogOut, Menu, Search, ArrowLeft } from "lucide-react";
 
 type Aba = "emails" | "documentos" | "lixeira";
@@ -27,13 +36,27 @@ function PortalPage() {
   const [aba, setAba] = useState<Aba>("emails");
   const [menuAberto, setMenuAberto] = useState(false);
 
+  const [content, setContent] = useState<PortalContent | null>(null);
+
   useEffect(() => {
     const u = getUser();
-    if (!u) {
+    if (!u || !u.senha) {
+      signOut();
       navigate({ to: "/login" });
       return;
     }
-    setUser(u);
+    // Pede o conteúdo ao servidor (ele confere a senha de novo).
+    entrarPortal({ data: { matricula: u.matricula, senha: u.senha } })
+      .then((res) => {
+        if (res.ok) {
+          setUser(u);
+          setContent(res.content);
+        } else {
+          signOut();
+          navigate({ to: "/login" });
+        }
+      })
+      .catch(() => navigate({ to: "/login" }));
   }, [navigate]);
 
   function handleSair() {
@@ -41,9 +64,11 @@ function PortalPage() {
     navigate({ to: "/login" });
   }
 
-  if (!user) return null;
+  if (!user || !content) return null;
+  const { emails, documentos, lixeira } = content;
 
   return (
+    <PortalContext.Provider value={content}>
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top gold strip */}
       <div className="h-1.5 bg-gold" />
@@ -127,6 +152,7 @@ function PortalPage() {
         </div>
       </nav>
     </div>
+    </PortalContext.Provider>
   );
 }
 
@@ -243,6 +269,7 @@ function DemoNote() {
 }
 
 function EmailsView() {
+  const { emails } = usePortal();
   const [aberto, setAberto] = useState<Email | null>(null);
 
   if (aberto) {
@@ -324,6 +351,7 @@ function EmailLeitura({ email, onVoltar }: { email: Email; onVoltar: () => void 
 }
 
 function DocumentosView() {
+  const { documentos } = usePortal();
   const [aberto, setAberto] = useState<Documento | null>(null);
 
   if (aberto) {
@@ -437,6 +465,7 @@ function DocumentoLeitura({ doc, onVoltar }: { doc: Documento; onVoltar: () => v
 }
 
 function LixeiraView() {
+  const { lixeira } = usePortal();
   const [aberto, setAberto] = useState<Email | null>(null);
 
   if (aberto) {

@@ -1,4 +1,4 @@
-import brasaoAsset from "@/assets/brasao.asset.json";
+import brasao from "@/assets/brasao-nova-aurora.png";
 
 type Props = {
   className?: string;
@@ -6,5 +6,5 @@ type Props = {
 };
 
 export function Brasao({ className, alt = "Brasão da Prefeitura Municipal de Nova Aurora" }: Props) {
-  return <img src={brasaoAsset.url} alt={alt} className={className} />;
+  return <img src={brasao} alt={alt} className={className} />;
 }

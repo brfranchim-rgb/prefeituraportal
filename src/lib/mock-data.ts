@@ -1,4 +1,12 @@
 // AMBIENTE DE DEMONSTRAÇÃO — todos os dados abaixo são fictícios.
+//
+// ⚠️ SOMENTE SERVIDOR: este arquivo só pode ser importado (valores) por
+// src/lib/portal-api.ts. Componentes podem importar apenas os TIPOS
+// (import type). Senão o login e as pistas voltam a ficar visíveis no navegador.
+// Os PDFs ficam em public/m/<pasta-secreta>/ — o endereço só é revelado após o login.
+
+// Login do jogo (conferido no servidor).
+export const CREDENCIAIS = { matricula: "337799", senha: "adri1996" };
 
 export type Email = {
   id: string;
@@ -64,7 +72,7 @@ export const documentos: Documento[] = [
     dataISO: "2025-03-12",
     tamanho: "259 KB",
     formato: "pdf",
-    arquivoUrl: "/__l5e/assets-v1/d07dc78a-ebe9-4e82-b2e6-790c1fd12af8/laudo-avaliacao-imobiliaria.pdf",
+    arquivoUrl: "/m/9337355fe4bab4b1a597d4c4/laudo-avaliacao-imobiliaria.pdf",
   },
   {
     id: "d2",
@@ -75,7 +83,7 @@ export const documentos: Documento[] = [
     dataISO: "2025-03-19",
     tamanho: "488 KB",
     formato: "pdf",
-    arquivoUrl: "/__l5e/assets-v1/7a133328-2a68-4a10-8ec3-d05cf9932b95/contrato-027-2021.pdf",
+    arquivoUrl: "/m/9337355fe4bab4b1a597d4c4/contrato-027-2021.pdf",
   },
   {
     id: "d3",

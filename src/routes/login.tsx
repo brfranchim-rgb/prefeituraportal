@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Brasao } from "@/components/Brasao";
 import { signIn } from "@/lib/auth";
+import { entrarPortal } from "@/lib/portal-api";
 
 export const Route = createFileRoute("/login")({
   head: () => ({
@@ -31,15 +32,22 @@ function LoginPage() {
       setErro("Informe sua matrícula e senha.");
       return;
     }
-    if (matricula.trim() !== "337799" || senha !== "adri1996") {
-      setErro("Matrícula ou senha inválida.");
-      return;
-    }
     setCarregando(true);
-    setTimeout(() => {
-      signIn(matricula.trim(), senha);
-      navigate({ to: "/portal" });
-    }, 350);
+    // Matrícula e senha são conferidas no servidor — elas não existem no navegador.
+    entrarPortal({ data: { matricula: matricula.trim(), senha } })
+      .then((res) => {
+        if (res.ok) {
+          signIn(matricula.trim(), senha);
+          navigate({ to: "/portal" });
+        } else {
+          setErro("Matrícula ou senha inválida.");
+          setCarregando(false);
+        }
+      })
+      .catch(() => {
+        setErro("Não foi possível acessar o portal. Tente novamente.");
+        setCarregando(false);
+      });
   }
 
   return (

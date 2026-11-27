@@ -1,9 +1,12 @@
-// Simple client-side mock auth for the skeleton. Will be replaced with real backend later.
+// Sessão do jogador no navegador. A senha NÃO é conferida aqui: quem confere é o
+// servidor (src/lib/portal-api.ts). Guardamos o que o jogador digitou para que,
+// ao recarregar a página, o portal possa pedir o conteúdo de novo ao servidor.
 const KEY = "nova-aurora-auth";
 
 export type AuthUser = {
   matricula: string;
   nome: string;
+  senha: string;
 };
 
 export function getUser(): AuthUser | null {
@@ -16,9 +19,10 @@ export function getUser(): AuthUser | null {
   }
 }
 
-export function signIn(matricula: string, _senha: string): AuthUser {
+export function signIn(matricula: string, senha: string): AuthUser {
   const user: AuthUser = {
     matricula,
+    senha,
     nome: matricula
       .replace(/[^a-zA-Z\s.]/g, "")
       .split(/[.\s]/)
